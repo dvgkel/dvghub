@@ -1,0 +1,181 @@
+/* ==========================================================================
+   Dhamma Volunteer Group — Responsive Breakpoints (Desktop, Tablet, Mobile)
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+  .kpi-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .builder-layout {
+    grid-template-columns: 220px 1fr;
+  }
+
+  .builder-preview-panel {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-grid,
+  .featured-split,
+  .activity-detail-layout,
+  .overview-split {
+    grid-template-columns: 1fr;
+  }
+
+  .info-panel {
+    position: static;
+  }
+
+  .activity-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .impact-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .impact-item:nth-child(2) {
+    border-right: none;
+  }
+
+  .impact-item:nth-child(1),
+  .impact-item:nth-child(2) {
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .admin-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 260px;
+    z-index: 50;
+    transform: translateX(-100%);
+    transition: transform 220ms var(--ease-settle);
+    box-shadow: 12px 0 32px rgba(0, 0, 0, 0.12);
+  }
+
+  .admin-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-toggle-btn {
+    display: inline-flex;
+  }
+
+  .auth-screen {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-aside {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding-block: 48px;
+  }
+
+  .header-inner {
+    min-height: 62px;
+    gap: 16px;
+  }
+
+  .nav-links,
+  .header-actions {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .hero-section {
+    padding-block: 32px 36px;
+  }
+
+  .hero-media {
+    min-height: 240px;
+  }
+
+  .activity-grid,
+  .categories-grid,
+  .steps-grid,
+  .footer-grid,
+  .form-grid,
+  .confirmation-grid,
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-body,
+  .activity-detail-body,
+  .registration-card {
+    padding: 22px;
+  }
+
+  .detail-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .builder-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-content {
+    padding: 18px 16px;
+  }
+
+  .admin-topbar {
+    padding: 12px 16px;
+  }
+
+  .search-input-wrap {
+    width: 100%;
+  }
+
+  .hub-search-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hub-link-card {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .hub-thumb {
+    width: 100%;
+    height: 160px;
+  }
+
+  .hub-card-actions {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 6px;
+    border-top: 1px solid var(--border-hairline);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

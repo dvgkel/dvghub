@@ -1,0 +1,6 @@
+{
+  "name": "Dhamma Volunteer Group",
+  "description": "Activity Management and Volunteer Registration Portal for Dhamma Volunteer Group.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DVG Activity Hub — Kelantan Dhamma Volunteer Group</title>
+    <meta
+      name="description"
+      content="DVG Activity Hub: Browse all upcoming Kelantan Dhamma Volunteer Group programmes and jump straight to each activity registration form."
+    />
+    <meta property="og:title" content="DVG Activity Hub — Kelantan Dhamma Volunteer Group" />
+    <meta
+      property="og:description"
+      content="Serving with Compassion. Select an activity below to view details and register."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="/assets/aistudio/DVGK_logo_a6cf64a5.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body class="hub-page">
+    <header class="hub-topbar">
+      <div class="hub-topbar-inner">
+        <a href="/index.html" class="brand-link">
+          <img src="/assets/aistudio/DVGK_logo_a6cf64a5.png" alt="Kelantan Dhamma Volunteer Group logo" class="brand-logo" />
+          <span>DVG Activity Hub</span>
+        </a>
+
+        <a href="mailto:info.dvgkel@gmail.com" class="btn btn-ghost btn-sm">Contact Us</a>
+      </div>
+    </header>
+
+    <main class="hub-main">
+      <!-- App Hub Profile Header -->
+      <section class="hub-profile" aria-labelledby="hub-heading">
+        <img
+          src="/assets/aistudio/DVGK_logo_a6cf64a5.png"
+          alt="Kelantan Dhamma Volunteer Group emblem"
+          class="hub-avatar"
+        />
+        <h1 class="hub-title" id="hub-heading">Kelantan Dhamma Volunteer Group</h1>
+        <p class="hub-tagline">
+          Serving with Compassion. Select any programme below to open its individual registration
+          form.
+        </p>
+      </section>
+
+      <!-- Search & Category Filter Controls -->
+      <section class="hub-controls" aria-label="Filter volunteer activities">
+        <div class="hub-search-row">
+          <div class="search-input-wrap" style="flex: 1;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <label for="public-search-input" class="sr-only">Search activities</label>
+            <input
+              type="search"
+              id="public-search-input"
+              class="input-field"
+              placeholder="Search programme, venue, or coordinator..."
+            />
+          </div>
+
+          <label for="public-status-select" class="sr-only">Filter by status</label>
+          <select id="public-status-select" class="select-field" style="width: auto; min-width: 165px;">
+            <option value="All">All Statuses</option>
+            <option value="Registration Open">Registration Open</option>
+            <option value="Fully Booked">Fully Booked</option>
+            <option value="Registration Closed">Registration Closed</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+
+        <div class="filter-tabs" role="tablist" aria-label="Filter programmes by category" id="category-tabs">
+          <button type="button" class="filter-tab is-active" data-category="All">All Programmes</button>
+          <button type="button" class="filter-tab" data-category="Community Welfare">Community Welfare</button>
+          <button type="button" class="filter-tab" data-category="Mindfulness & Dhamma">Mindfulness &amp; Dhamma</button>
+          <button type="button" class="filter-tab" data-category="Sanctuary Care">Sanctuary Care</button>
+          <button type="button" class="filter-tab" data-category="Youth & Family">Youth &amp; Family</button>
+        </div>
+      </section>
+
+      <!-- Linktree-style Activity Links Stack -->
+      <section aria-label="Published activity links">
+        <div class="hub-list" id="activity-grid"></div>
+      </section>
+
+      <footer class="hub-footer">
+        <span>Kelantan Dhamma Volunteer Group &middot; Serving with Compassion</span>
+        <div class="hub-footer-links">
+          <a href="mailto:info.dvgkel@gmail.com">info.dvgkel@gmail.com</a>
+        </div>
+      </footer>
+    </main>
+
+    <div class="toast" id="app-toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

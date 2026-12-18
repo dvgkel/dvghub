@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Individual Registration Form — Kelantan Dhamma Volunteer Group</title>
+    <meta
+      name="description"
+      content="View programme details and complete the individual registration form for this Kelantan Dhamma Volunteer Group activity."
+    />
+    <link rel="icon" type="image/png" href="/assets/aistudio/DVGK_logo_a6cf64a5.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body>
+    <header class="hub-topbar">
+      <div class="hub-topbar-inner" style="max-width: var(--container-max); padding-inline: 24px;">
+        <a href="/index.html" class="brand-link">
+          <img src="/assets/aistudio/DVGK_logo_a6cf64a5.png" alt="Kelantan Dhamma Volunteer Group logo" class="brand-logo" />
+          <span>DVG Activity Hub</span>
+        </a>
+
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <a href="/index.html" class="btn btn-secondary btn-sm">&larr; All Programmes</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="padding-top: 28px;">
+      <div class="container">
+        <nav class="breadcrumb no-print" aria-label="Breadcrumb">
+          <a href="/index.html">DVG Activity Hub</a>
+          <span aria-hidden="true">/</span>
+          <span id="breadcrumb-title">Individual Registration Form</span>
+        </nav>
+
+        <div id="activity-detail-root"></div>
+      </div>
+    </main>
+
+    <footer class="site-footer no-print">
+      <div class="container">
+        <div class="footer-bottom" style="padding-top: 0;">
+          <span>&copy; 2026 Kelantan Dhamma Volunteer Group &middot; Serving with Compassion.</span>
+          <a href="/index.html" style="text-decoration: underline;">Back to DVG Activity Hub</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="app-toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/js/activity.js"></script>
+  </body>
+</html>

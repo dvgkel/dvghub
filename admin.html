@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DVG Activity Management Dashboard — Kelantan Dhamma Volunteer Group</title>
+    <meta
+      name="description"
+      content="Administration dashboard for managing Kelantan Dhamma Volunteer Group activities, custom registration forms, and participant records."
+    />
+    <link rel="icon" type="image/png" href="/assets/aistudio/DVGK_logo_a6cf64a5.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/admin.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body class="admin-body">
+    <!-- Admin Login Interface -->
+    <section class="auth-screen" id="auth-screen" aria-label="Administrator sign in">
+      <aside class="auth-aside">
+        <div>
+          <a href="/index.html" class="brand-link" style="color: #FFFFFF; margin-bottom: 48px;">
+            <img src="/assets/aistudio/DVGK_logo_a6cf64a5.png" alt="Kelantan Dhamma Volunteer Group logo" class="brand-logo" style="background: #F9F8F4; padding: 4px; border-radius: 8px;" />
+            <span>Kelantan Dhamma Volunteer Group</span>
+          </a>
+          <h2 class="auth-aside-title">Serving with Compassion.</h2>
+          <p class="auth-aside-desc">
+            Manage volunteer programmes, tailor registration forms for each activity, and keep
+            participant records organised across your coordination team.
+          </p>
+
+          <ul class="auth-roles-list">
+            <li>
+              <strong>Super Admin</strong>
+              Full oversight of all activities, registration forms, participants, and coordinator accounts.
+            </li>
+            <li>
+              <strong>Activity PIC (Person-in-Charge)</strong>
+              Dedicated workspace to manage assigned programmes, custom forms, and attendee rosters.
+            </li>
+          </ul>
+        </div>
+
+        <div style="font-size: 13px; color: #9BA59F;">
+          <a href="/index.html" style="text-decoration: underline;">&larr; Return to DVG Activity Hub</a>
+        </div>
+      </aside>
+
+      <main class="auth-main">
+        <div class="auth-card">
+          <div class="auth-conn-bar" id="auth-conn-bar">
+            <span class="auth-conn-label" id="auth-conn-label">Local Preview Mode</span>
+            <button type="button" class="icon-btn" id="open-sheets-setup-btn">Connect Google Sheets</button>
+          </div>
+
+          <div id="auth-signin-block">
+            <h1>Admin Sign In</h1>
+            <p class="auth-card-sub">Enter your coordinator credentials to open the dashboard.</p>
+
+            <div class="auth-error" id="auth-error" role="alert"></div>
+
+            <form id="admin-login-form" novalidate>
+              <div class="form-group" style="margin-bottom: 16px;">
+                <label class="form-label" for="login-email">Email Address</label>
+                <input
+                  type="email"
+                  id="login-email"
+                  class="input-field"
+                  placeholder="info.dvgkel@gmail.com"
+                  required
+                />
+              </div>
+
+              <div class="form-group" style="margin-bottom: 20px;">
+                <label class="form-label" for="login-password">Password</label>
+                <input
+                  type="password"
+                  id="login-password"
+                  class="input-field"
+                  placeholder="Enter password"
+                  required
+                />
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="login-submit-btn" style="width: 100%;">Sign In to Dashboard</button>
+            </form>
+
+            <div class="auth-demo-box" id="auth-demo-box">
+              <strong>Local Preview Access</strong>
+              <div style="margin-top: 4px;">Preview the dashboard offline before connecting Google Sheets:</div>
+              <div class="auth-demo-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="demo-super-admin">Super Admin</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="demo-pic-admin">Activity PIC</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="first-admin-setup-block" style="display: none;">
+            <h1>Create First Super Admin</h1>
+            <p class="auth-card-sub">Your Google Sheet is connected and ready. Set up the first Super Admin account to lock setup access.</p>
+
+            <div class="auth-error" id="setup-error" role="alert"></div>
+
+            <form id="first-admin-setup-form" novalidate>
+              <div class="form-group" style="margin-bottom: 14px;">
+                <label class="form-label" for="setup-name">Full Name</label>
+                <input type="text" id="setup-name" class="input-field" placeholder="e.g. Coordinator Name" required />
+              </div>
+              <div class="form-group" style="margin-bottom: 14px;">
+                <label class="form-label" for="setup-email">Admin Email Address</label>
+                <input type="email" id="setup-email" class="input-field" value="info.dvgkel@gmail.com" required />
+              </div>
+              <div class="form-group" style="margin-bottom: 20px;">
+                <label class="form-label" for="setup-password">Password (min 8 characters)</label>
+                <input type="password" id="setup-password" class="input-field" placeholder="Create a strong password" required />
+              </div>
+              <button type="submit" class="btn btn-primary" id="setup-submit-btn" style="width: 100%;">Create Super Admin &amp; Sign In</button>
+            </form>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- Admin Dashboard Workspace -->
+    <div class="admin-shell" id="admin-shell" style="display: none;">
+      <aside class="admin-sidebar" id="admin-sidebar" aria-label="Dashboard navigation">
+        <div>
+          <div class="sidebar-brand">
+            <img src="/assets/aistudio/DVGK_logo_a6cf64a5.png" alt="Kelantan Dhamma Volunteer Group" style="width: 34px; height: 34px; object-fit: contain;" />
+            <span>DVG Admin</span>
+          </div>
+
+          <nav class="sidebar-nav">
+            <button type="button" class="sidebar-nav-btn is-active" data-view="overview">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="9"></rect>
+                <rect x="14" y="3" width="7" height="5"></rect>
+                <rect x="14" y="12" width="7" height="9"></rect>
+                <rect x="3" y="16" width="7" height="5"></rect>
+              </svg>
+              <span>Dashboard Overview</span>
+            </button>
+
+            <button type="button" class="sidebar-nav-btn" data-view="activities">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>Activity Management</span>
+            </button>
+
+            <button type="button" class="sidebar-nav-btn" data-view="form-builder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+              <span>Custom Form Builder</span>
+            </button>
+
+            <button type="button" class="sidebar-nav-btn" data-view="participants">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <span>Participant Management</span>
+            </button>
+
+            <button type="button" class="sidebar-nav-btn" id="nav-users-btn" data-view="users" style="display: none;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              <span>Coordinator Accounts</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="user-summary">
+            <span class="user-summary-name" id="current-admin-name">Ven. / Coordinator</span>
+            <span class="user-summary-role" id="current-admin-role">Super Admin</span>
+          </div>
+          <a href="/index.html" class="btn btn-secondary btn-sm" style="width: 100%;">DVG Activity Hub</a>
+          <button type="button" class="btn btn-ghost btn-sm" id="admin-logout-btn" style="width: 100%;">Sign Out</button>
+        </div>
+      </aside>
+
+      <div class="admin-workspace">
+        <header class="admin-topbar">
+          <div class="topbar-left">
+            <button type="button" class="sidebar-toggle-btn" id="sidebar-toggle-btn" aria-label="Toggle sidebar">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="4" y1="7" x2="20" y2="7"></line>
+                <line x1="4" y1="12" x2="20" y2="12"></line>
+                <line x1="4" y1="17" x2="20" y2="17"></line>
+              </svg>
+            </button>
+            <div class="topbar-breadcrumb">
+              Admin Workspace / <strong id="topbar-view-name">Dashboard Overview</strong>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="topbar-sheets-btn">Google Sheets</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="topbar-sync-btn" style="display: none;">Refresh Data</button>
+            <button type="button" class="btn btn-primary btn-sm" id="topbar-new-activity-btn">+ New Activity</button>
+          </div>
+        </header>
+
+        <main class="admin-content">
+          <!-- VIEW 1: DASHBOARD OVERVIEW -->
+          <section class="admin-view is-active" id="view-overview" aria-labelledby="overview-heading">
+            <div class="view-header">
+              <div>
+                <h1 class="view-title" id="overview-heading">Dashboard Overview</h1>
+                <p class="view-subtitle">Summary of volunteer activities, capacity, and recent registrations.</p>
+              </div>
+            </div>
+
+            <div class="kpi-grid" id="kpi-grid"></div>
+
+            <div class="overview-split">
+              <div class="panel">
+                <div class="panel-head">
+                  <h2 class="panel-title">Recent Activities</h2>
+                  <button type="button" class="icon-btn" data-jump-view="activities">View All</button>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Activity</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th class="td-right">Registered</th>
+                      </tr>
+                    </thead>
+                    <tbody id="overview-activities-body"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head">
+                  <h2 class="panel-title">Recent Registrations</h2>
+                  <button type="button" class="icon-btn" data-jump-view="participants">Manage All</button>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Ref</th>
+                        <th>Participant</th>
+                        <th>Activity</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="overview-registrations-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 2: ACTIVITY MANAGEMENT -->
+          <section class="admin-view" id="view-activities" aria-labelledby="admin-activities-heading">
+            <div class="view-header">
+              <div>
+                <h1 class="view-title" id="admin-activities-heading">Activity Management</h1>
+                <p class="view-subtitle">Create, edit, publish, duplicate, or manage volunteer activity profiles.</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="create-activity-btn">+ Create Activity</button>
+            </div>
+
+            <div class="panel">
+              <div class="panel-toolbar">
+                <div class="search-controls">
+                  <div class="search-input-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="search" id="admin-activity-search" class="input-field" placeholder="Search ID, title, venue, or PIC..." />
+                  </div>
+                  <select id="admin-activity-category-filter" class="select-field" style="width: auto; min-width: 170px;">
+                    <option value="All">All Categories</option>
+                    <option value="Community Welfare">Community Welfare</option>
+                    <option value="Mindfulness & Dhamma">Mindfulness &amp; Dhamma</option>
+                    <option value="Sanctuary Care">Sanctuary Care</option>
+                    <option value="Youth & Family">Youth &amp; Family</option>
+                  </select>
+                  <select id="admin-activity-status-filter" class="select-field" style="width: auto; min-width: 165px;">
+                    <option value="All">All Statuses</option>
+                    <option value="Draft">Draft</option>
+                    <option value="Published">Published</option>
+                    <option value="Registration Open">Registration Open</option>
+                    <option value="Registration Closed">Registration Closed</option>
+                    <option value="Fully Booked">Fully Booked</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                  </select>
+                  <select id="admin-activity-visibility-filter" class="select-field" style="width: auto; min-width: 145px;">
+                    <option value="All">All Visibility</option>
+                    <option value="Published">Published</option>
+                    <option value="Draft">Unpublished / Draft</option>
+                  </select>
+                </div>
+                <span style="font-size: 13px; color: var(--muted);" id="admin-activity-count"></span>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Activity Title</th>
+                      <th>Category</th>
+                      <th>Date</th>
+                      <th>PIC</th>
+                      <th class="td-right">Capacity</th>
+                      <th>Visibility</th>
+                      <th>Status</th>
+                      <th class="td-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-activities-table"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 3: CUSTOM FORM BUILDER -->
+          <section class="admin-view" id="view-form-builder" aria-labelledby="builder-heading">
+            <div class="view-header">
+              <div>
+                <h1 class="view-title" id="builder-heading">Custom Registration Form Builder</h1>
+                <p class="view-subtitle">
+                  Configure independent registration fields for each volunteer activity.
+                  <span id="builder-unsaved-note" style="color: var(--status-warn); font-weight: 600; display: none;">&middot; Unsaved changes</span>
+                </p>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+                <label for="builder-activity-select" class="sr-only">Select Activity</label>
+                <select id="builder-activity-select" class="select-field" style="width: auto; min-width: 250px;"></select>
+                <button type="button" class="btn btn-secondary btn-sm" id="reset-form-template-btn">Reset Template</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="preview-full-form-btn">Preview Form</button>
+                <button type="button" class="btn btn-primary btn-sm" id="save-form-config-btn">Save Form Configuration</button>
+              </div>
+            </div>
+
+            <div class="builder-layout">
+              <!-- Palette -->
+              <div class="panel">
+                <div class="panel-head">
+                  <h2 class="panel-title">Field Types</h2>
+                </div>
+                <div class="palette-list" id="builder-palette"></div>
+              </div>
+
+              <!-- Current Fields -->
+              <div class="panel">
+                <div class="panel-head">
+                  <h2 class="panel-title">Form Structure</h2>
+                  <span style="font-size: 12.5px; color: var(--muted);" id="builder-field-count"></span>
+                </div>
+                <div class="builder-fields-list" id="builder-fields-list"></div>
+              </div>
+
+              <!-- Live Preview -->
+              <div class="panel builder-preview-panel">
+                <div class="panel-head">
+                  <h2 class="panel-title">Live Form Preview</h2>
+                  <a href="/activity.html" id="builder-open-public-link" class="icon-btn" style="display: none;">Open Live Form</a>
+                </div>
+                <div class="preview-pane-body" id="builder-live-preview"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 4: PARTICIPANT MANAGEMENT -->
+          <section class="admin-view" id="view-participants" aria-labelledby="participants-heading">
+            <div class="print-only-header" id="participant-print-header">
+              <h2>Kelantan Dhamma Volunteer Group — Participant Roster</h2>
+              <p id="participant-print-meta"></p>
+            </div>
+
+            <div class="view-header">
+              <div>
+                <h1 class="view-title" id="participants-heading">Participant Management</h1>
+                <p class="view-subtitle">Review volunteer registrations, update statuses, manage waitlists, and export rosters.</p>
+              </div>
+              <div style="display: flex; gap: 10px;" class="no-print">
+                <button type="button" class="btn btn-secondary btn-sm" id="print-participants-btn">Print List</button>
+                <button type="button" class="btn btn-primary btn-sm" id="export-csv-btn">Export CSV</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-toolbar no-print">
+                <div class="search-controls">
+                  <div class="search-input-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="search" id="participant-search-input" class="input-field" placeholder="Search name, email, phone, or ref ID..." />
+                  </div>
+                  <select id="participant-activity-filter" class="select-field" style="width: auto; min-width: 200px;">
+                    <option value="All">All Activities</option>
+                  </select>
+                  <select id="participant-status-filter" class="select-field" style="width: auto; min-width: 145px;">
+                    <option value="All">All Statuses</option>
+                    <option value="Confirmed">Confirmed</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Waitlisted">Waitlisted</option>
+                    <option value="Cancelled">Cancelled</option>
+                  </select>
+                  <input type="date" id="participant-date-filter" class="input-field" style="width: auto; min-width: 155px;" aria-label="Filter by registration date" />
+                  <button type="button" class="icon-btn" id="participant-reset-filters">Reset</button>
+                </div>
+                <span style="font-size: 13px; color: var(--muted);" id="participant-count-label"></span>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table" id="participants-table">
+                  <thead>
+                    <tr>
+                      <th>Ref ID</th>
+                      <th>Participant</th>
+                      <th>Contact</th>
+                      <th>Activity</th>
+                      <th>Registered Date</th>
+                      <th>Status</th>
+                      <th class="td-right no-print">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="participants-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 5: COORDINATOR ACCOUNTS (SUPER ADMIN ONLY) -->
+          <section class="admin-view" id="view-users" aria-labelledby="users-heading">
+            <div class="view-header">
+              <div>
+                <h1 class="view-title" id="users-heading">Coordinator Accounts</h1>
+                <p class="view-subtitle">Create Super Admin or Activity PIC accounts and assign programme permissions.</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="create-user-btn">+ Add Coordinator</button>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2 class="panel-title">Registered Admins &amp; PICs</h2>
+                <span style="font-size: 13px; color: var(--muted);" id="users-count-label"></span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>User ID</th>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Role</th>
+                      <th>Assigned Activities</th>
+                      <th>Status</th>
+                      <th class="td-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="users-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Shared Admin Modal -->
+    <div class="modal-backdrop" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3 id="admin-modal-title">Modal Title</h3>
+          <button type="button" class="icon-btn" id="admin-modal-close" aria-label="Close modal">Close</button>
+        </div>
+        <div class="modal-body" id="admin-modal-body"></div>
+        <div class="modal-footer" id="admin-modal-footer"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="app-toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/js/admin.js"></script>
+  </body>
+</html>
